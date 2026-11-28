@@ -1,5 +1,6 @@
-"""The RFID Jukebox integration."""
+"""The Jukebox Tags integration."""
 import logging
+import os
 
 from homeassistant.core import HomeAssistant, State
 from homeassistant.config_entries import ConfigEntry
@@ -15,15 +16,16 @@ from .const import (
     CONF_FEEDBACK_ACTION,
     CONF_PAUSE_ON_TAG_REMOVAL,
     DEFAULT_MAPPING_FILE_PATH,
+    LEGACY_MAPPING_FILE_PATH,
     DEFAULT_PAUSE_ON_TAG_REMOVAL,
 )
 
 _LOGGER = logging.getLogger(__name__)
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up RFID Jukebox from a config entry."""
+    """Set up Jukebox Tags from a config entry."""
     hass.data.setdefault(DOMAIN, {})
-    jukebox = RFIDJukebox(hass, entry)
+    jukebox = JukeboxTags(hass, entry)
     hass.data[DOMAIN][entry.entry_id] = jukebox
 
     await jukebox.async_setup()
@@ -51,11 +53,11 @@ async def update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await hass.config_entries.async_reload(entry.entry_id)
 
 
-class RFIDJukebox:
-    """The main class for the RFID Jukebox integration."""
+class JukeboxTags:
+    """The main class for the Jukebox Tags integration."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry):
-        """Initialize the RFID Jukebox."""
+        """Initialize Jukebox Tags."""
         self.hass = hass
         self.entry = entry
         self.config = {**entry.data, **entry.options}
@@ -73,6 +75,17 @@ class RFIDJukebox:
 
         # Load mappings
         mapping_file = self.hass.config.path(DEFAULT_MAPPING_FILE_PATH)
+        mapping_file_exists = await self.hass.async_add_executor_job(
+            os.path.isfile, mapping_file
+        )
+        if not mapping_file_exists:
+            legacy_mapping_file = self.hass.config.path(LEGACY_MAPPING_FILE_PATH)
+            legacy_mapping_file_exists = await self.hass.async_add_executor_job(
+                os.path.isfile, legacy_mapping_file
+            )
+            if legacy_mapping_file_exists:
+                mapping_file = legacy_mapping_file
+
         self.mappings = await self.hass.async_add_executor_job(
             load_mappings, self.hass, mapping_file
         )
@@ -90,7 +103,7 @@ class RFIDJukebox:
         )
 
     async def async_tag_changed_handler(self, event_data):
-        """Handle state changes for the RFID tag sensor."""
+        """Handle state changes for the tag sensor."""
         new_state = event_data.data.get("new_state")
         if not new_state:
             return
@@ -261,7 +274,7 @@ class RFIDJukebox:
         )
 
     async def async_play_feedback(self, *, success: bool) -> None:
-        """Ask the ESPHome device to play its locally stored RFID feedback tone."""
+        """Ask the ESPHome device to play its locally stored tag feedback tone."""
         feedback_action = self.config.get(CONF_FEEDBACK_ACTION)
         if not feedback_action:
             return
@@ -285,7 +298,7 @@ class RFIDJukebox:
             )
         except HomeAssistantError as err:
             _LOGGER.warning(
-                "Unable to play RFID feedback tone via %s: %s",
+                "Unable to play tag feedback tone via %s: %s",
                 feedback_action,
                 err,
             )

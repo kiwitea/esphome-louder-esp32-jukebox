@@ -1,12 +1,12 @@
-# Describes the services offered by the RFID Jukebox integration.
+# Describes the services offered by the Jukebox Tags integration.
 
 map_tag:
   name: Map Tag to Media
-  description: Creates a new mapping between an RFID tag ID and a media item (playlist or folder).
+  description: Creates a new mapping between a tag ID and a media item (playlist or folder).
   fields:
     tag_id:
       name: Tag ID
-      description: The unique identifier of the RFID tag.
+      description: The unique identifier of the NFC tag.
       required: true
       selector:
         text:

@@ -1,4 +1,4 @@
-"""Config flow for RFID Jukebox."""
+"""Config flow for Jukebox Tags."""
 from typing import Any, Dict, Optional
 
 import voluptuous as vol
@@ -50,8 +50,8 @@ def _common_config_schema(config: Optional[Dict[str, Any]] = None) -> Dict[Any, 
     }
 
 
-class RFIDJukeboxConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Handle a config flow for RFID Jukebox."""
+class JukeboxTagsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+    """Handle a config flow for Jukebox Tags."""
 
     VERSION = 1
     CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_POLL
@@ -59,7 +59,7 @@ class RFIDJukeboxConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Handle the initial step."""
         if user_input is not None:
-            return self.async_create_entry(title="RFID Jukebox", data=user_input)
+            return self.async_create_entry(title="Jukebox Tags", data=user_input)
 
         return self.async_show_form(
             step_id="user",
@@ -72,11 +72,11 @@ class RFIDJukeboxConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         _config_entry: config_entries.ConfigEntry,
     ) -> config_entries.OptionsFlow:
         """Get the options flow for this handler."""
-        return RFIDJukeboxOptionsFlowHandler()
+        return JukeboxTagsOptionsFlowHandler()
 
 
-class RFIDJukeboxOptionsFlowHandler(config_entries.OptionsFlow):
-    """Handle an options flow for RFID Jukebox."""
+class JukeboxTagsOptionsFlowHandler(config_entries.OptionsFlow):
+    """Handle an options flow for Jukebox Tags."""
 
     async def async_step_init(self, user_input: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         """Manage the options."""

@@ -1,4 +1,4 @@
-"""Helper functions for the RFID Jukebox integration."""
+"""Helper functions for the Jukebox Tags integration."""
 import logging
 from typing import Dict
 

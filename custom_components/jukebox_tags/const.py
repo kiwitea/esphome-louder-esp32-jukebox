@@ -1,6 +1,6 @@
-"""Constants for the RFID Jukebox integration."""
+"""Constants for the Jukebox Tags integration."""
 
-DOMAIN = "rfid_jukebox"
+DOMAIN = "jukebox_tags"
 
 # Configuration keys
 CONF_TAG_SENSOR = "tag_sensor"
@@ -11,5 +11,6 @@ CONF_PAUSE_ON_TAG_REMOVAL = "pause_on_tag_removal"
 CONF_MAPPING_FILE_PATH = "mapping_file_path"
 
 # Default values
-DEFAULT_MAPPING_FILE_PATH = "rfid_mappings.yaml"
+DEFAULT_MAPPING_FILE_PATH = "jukebox_mappings.yaml"
+LEGACY_MAPPING_FILE_PATH = "rfid_mappings.yaml"
 DEFAULT_PAUSE_ON_TAG_REMOVAL = True

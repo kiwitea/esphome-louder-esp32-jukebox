@@ -1,4 +1,4 @@
-"""Text platform for RFID Jukebox."""
+"""Text platform for Jukebox Tags."""
 import logging
 
 from homeassistant.components.text import TextEntity
@@ -31,7 +31,7 @@ class MediaNameText(TextEntity):
         """Initialize the text entity."""
         self._jukebox = jukebox
         self._jukebox.text_entity = self
-        self._attr_name = "RFID Jukebox Media Name to Map"
+        self._attr_name = "Jukebox Tags Media Name"
         self._attr_unique_id = f"{DOMAIN}_media_name_to_map"
         self._attr_icon = "mdi:music-box"
         self._attr_native_value = ""
@@ -54,7 +54,7 @@ class AliasText(TextEntity):
         """Initialize the text entity."""
         self._jukebox = jukebox
         self._jukebox.alias_entity = self
-        self._attr_name = "RFID Jukebox Alias"
+        self._attr_name = "Jukebox Tags Alias"
         self._attr_unique_id = f"{DOMAIN}_alias"
         self._attr_icon = "mdi:label"
         self._attr_native_value = ""

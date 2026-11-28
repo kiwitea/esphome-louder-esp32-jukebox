@@ -18,7 +18,7 @@
 #
 # - playback controls via 3 buttons (play/pause, next, previous)
 # - volume control via 2 buttons (up, down)
-# - RFID card reader for track/playlist selection (via SPI)
+# - NFC tag reader for track/playlist selection (via SPI)
 # ============================================================
 
 substitutions:
@@ -56,13 +56,13 @@ substitutions:
   i2c_scl_pin: GPIO9
 
   # ===== DAC Overrides (optional) =====
-  # tas58xx_dac_mode: PBTL 
+  # tas58xx_dac_mode: PBTL
   # tas58xx_mixer_mode: MONO
   # tas58xx_analog_gain: 0db
   # tas58xx_volume_max: 0dB
   # tas58xx_volume_min: -60dB
   # tas58xx_refresh_eq: AUTO
-  
+
   # RGB LED
   rgb_led_pin: GPIO21
 
@@ -126,7 +126,7 @@ esp32:
       CONFIG_BT_ALLOCATION_FROM_SPIRAM_FIRST: "y"
       CONFIG_BT_BLE_DYNAMIC_ENV_MEMORY: "y"
       CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC: "y"
-      CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y" 
+      CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y"
 
 logger:
   level: DEBUG

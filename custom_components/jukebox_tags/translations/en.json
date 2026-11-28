@@ -1,10 +1,9 @@
 {
-    "title": "RFID Jukebox",
     "config": {
         "step": {
             "user": {
-                "title": "RFID Jukebox",
-                "description": "Please configure the RFID Jukebox.",
+                "title": "Jukebox Tags",
+                "description": "Please configure Jukebox Tags.",
                 "data": {
                     "tag_sensor": "Tag Sensor",
                     "media_player": "Media Player",
@@ -13,7 +12,7 @@
                     "pause_on_tag_removal": "Pause playback when tag is removed"
                 },
                 "data_description": {
-                    "feedback_action": "Optional ESPHome action for local RFID tones. Configure it in the jukebox firmware."
+                    "feedback_action": "Optional ESPHome action for local tag tones. Configure it in the jukebox firmware."
                 }
             }
         }
@@ -21,8 +20,8 @@
     "options": {
         "step": {
             "init": {
-                "title": "RFID Jukebox Options",
-                "description": "Update the configuration for the RFID Jukebox.",
+                "title": "Jukebox Tags Options",
+                "description": "Update the configuration for Jukebox Tags.",
                 "data": {
                     "tag_sensor": "Tag Sensor",
                     "media_player": "Media Player",
@@ -31,7 +30,7 @@
                     "pause_on_tag_removal": "Pause playback when tag is removed"
                 },
                 "data_description": {
-                    "feedback_action": "Optional ESPHome action for local RFID tones, for example esphome.kids_jukebox_rfid_feedback. Configure this action in the jukebox firmware.",
+                    "feedback_action": "Optional ESPHome action for local tag tones, for example esphome.kids_jukebox_tag_feedback. Configure this action in the jukebox firmware.",
                     "pause_on_tag_removal": "Disable this to keep playback running after a tag is removed."
                 }
             }
@@ -40,11 +39,11 @@
     "services": {
         "map_tag": {
             "name": "Map Tag to Media",
-            "description": "Creates a new mapping between an RFID tag ID and a media item (playlist or folder).",
+            "description": "Creates a new mapping between an NFC tag ID and a media item (playlist or folder).",
             "fields": {
                 "tag_id": {
                     "name": "Tag ID",
-                    "description": "The unique identifier of the RFID tag."
+                    "description": "The unique identifier of the NFC tag."
                 },
                 "media_type": {
                     "name": "Media Type",

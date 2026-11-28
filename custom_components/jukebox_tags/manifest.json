@@ -1,6 +1,6 @@
 {
-    "domain": "rfid_jukebox",
-    "name": "RFID Jukebox",
+    "domain": "jukebox_tags",
+    "name": "Jukebox Tags",
     "documentation": "https://github.com/kiwitea/esphome-louder-esp32-jukebox",
     "issue_tracker": "https://github.com/kiwitea/esphome-louder-esp32-jukebox/issues",
     "codeowners": [
@@ -10,6 +10,6 @@
     "version": "0.1.2",
     "iot_class": "local_push",
     "config_flow": true,
-    "logo": "/logo.png",
+    "logo": "logo.png",
     "integration_type": "device"
 }

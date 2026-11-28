@@ -78,9 +78,4 @@ Print each part in the orientation of the STL file. The body has the grille face
 Supports are needed only under the ring of the front plate around the spigot (4.5 mm tall). In the preview there should be nothing else, and the leg needs none because of its flare. The underside of that ring is a glue face, so a rough surface does not matter; sand it flat on a table.
 
 PLA prototype result: printed at 0.28 mm, all dimensions fit. The supports under the spigot ring came off easily, though not perfectly clean (the supports stayed on the plate and the box came off first). The first leg had no flare and its top plate overhang printed poorly, which is why the flare was added.
-
-## Things to check on the prototype
-
-- The spigot in the sawn window (`spigot_clear`), the flange in its pocket (`flange_clear`) and the leg in its frame (`leg_seat_clear`). PETG prints fit slightly tighter than PLA.
-- The pilot hole (`screw_pilot_d`). It is 2.6 mm for PETG. PLA can split, so try 2.8 mm.
-- Airtightness of the walls and the lid seam, and the sound of the first box.
+    

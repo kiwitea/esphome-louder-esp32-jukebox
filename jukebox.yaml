@@ -4,13 +4,13 @@
 # This configuration is for the Jukebox control.
 #
 # The controls trigger actions in a custom Home Assistant
-#  integration called ¨rfid-jukebox¨. This integration is responsible for the actual
-#  playback of the music and the mapping of RFID tags to tracks/playlists.
+#  integration called "Jukebox Tags". This integration is responsible for the actual
+#  playback of the music and the mapping of NFC tags to tracks/playlists.
 #
 # It includes:
 # - playback control via 3 buttons (play/pause, next, previous)
 # - volume control via 2 buttons (up, down)
-# - RFID card reader for track/playlist selection (via SPI)
+# - NFC tag reader for track/playlist selection (via SPI)
 #
 # ==========================================================
 
@@ -21,9 +21,9 @@ spi:
 
 text_sensor:
   - platform: template
-    name: RFID Jukebox Tag
-    id: rfid_tag_uid
-    icon: mdi:rfid
+    name: Jukebox Tag
+    id: jukebox_tag_uid
+    icon: mdi:nfc
 
 pn532_spi:
   cs_pin: GPIO10
@@ -31,17 +31,17 @@ pn532_spi:
   on_tag:
     then:
       - text_sensor.template.publish:
-          id: rfid_tag_uid
+          id: jukebox_tag_uid
           state: !lambda "return x;"
   on_tag_removed:
     then:
       - text_sensor.template.publish:
-          id: rfid_tag_uid
+          id: jukebox_tag_uid
           state: Unknown
 
 api:
   actions:
-    - action: rfid_feedback
+    - action: tag_feedback
       variables:
         success: bool
       then:
@@ -51,21 +51,21 @@ api:
             then:
               - media_player.speaker.play_on_device_media_file:
                   id: external_media_player
-                  media_file: rfid_success_tone
+                  media_file: tag_success_tone
                   announcement: true
             else:
               - media_player.speaker.play_on_device_media_file:
                   id: external_media_player
-                  media_file: rfid_error_tone
+                  media_file: tag_error_tone
                   announcement: true
 
 media_player:
   - id: !extend external_media_player
     files:
-      - id: rfid_success_tone
-        file: sounds/rfid-success.flac
-      - id: rfid_error_tone
-        file: sounds/rfid-error.flac
+      - id: tag_success_tone
+        file: sounds/jukebox-tag-success.flac
+      - id: tag_error_tone
+        file: sounds/jukebox-tag-error.flac
 
 binary_sensor:
   - platform: gpio

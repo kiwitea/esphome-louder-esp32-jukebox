@@ -1,4 +1,4 @@
-"""Select platform for RFID Jukebox."""
+"""Select platform for Jukebox Tags."""
 import logging
 
 from homeassistant.components.select import SelectEntity
@@ -26,7 +26,7 @@ class MediaTypeSelect(SelectEntity):
         """Initialize the select entity."""
         self._jukebox = jukebox
         self._jukebox.media_type_entity = self
-        self._attr_name = "RFID Jukebox Media Type"
+        self._attr_name = "Jukebox Tags Media Type"
         self._attr_unique_id = f"{DOMAIN}_media_type"
         self._attr_icon = "mdi:music-box-outline"
         self._attr_options = ["playlist", "folder"]

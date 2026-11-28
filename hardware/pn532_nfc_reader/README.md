@@ -1,6 +1,6 @@
-# PN532 RFID reader
+# PN532 NFC reader
 
-The PN532 RFID reader is mounted inside the radio (at the side, where the cards or tags can be scanned). The [printed holder](holder.jpg) keeps the board in place and is glued to the radio housing. The holder has snap fingers on all sides, while two pegs locate the board in its mounting holes.
+The PN532 NFC reader is mounted inside the radio (at the side, where the cards or tags can be scanned). The [printed holder](holder.jpg) keeps the board in place and is glued to the radio housing. The holder has snap fingers on all sides, while two pegs locate the board in its mounting holes.
 
 ![PN532 board](assembled_board.jpg)
 

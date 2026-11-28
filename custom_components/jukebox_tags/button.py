@@ -1,4 +1,4 @@
-"""Button platform for RFID Jukebox."""
+"""Button platform for Jukebox Tags."""
 import logging
 
 from homeassistant.components.button import ButtonEntity
