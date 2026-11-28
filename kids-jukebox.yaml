@@ -159,6 +159,7 @@ packages:
   sonocotta:
     url: https://github.com/sonocotta/esp32-audio-dock
     ref: ${sonocotta_ref}
+    refresh: 0s
     files:
       # Option A: TAS58xx configured with ganged 15-band EQ
       - firmware/esphome/packages/dac-tas58xx.yaml
@@ -187,6 +188,7 @@ packages:
   jukebox:
     url: https://github.com/kiwitea/esphome-louder-esp32-jukebox
     ref: main
+    refresh: 0s
     files:
       - jukebox.yaml
 
