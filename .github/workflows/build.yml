@@ -25,4 +25,4 @@ jobs:
         uses: esphome/build-action@v8.1.0
         with:
           yaml-file: kids-jukebox.factory.yaml
-          version: 2026.10.0
+          version: 2026.11.0
