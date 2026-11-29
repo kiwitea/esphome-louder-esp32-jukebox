@@ -118,11 +118,14 @@ removal option defaults to the upstream behavior; disable it for this build.
    **Integration**, install **Jukebox Tags**, and restart Home Assistant.
 3. Add the **Jukebox Tags** integration. Select the `Jukebox Tag` entity
    and Music Assistant player; set the filesystem ID if your mappings use one.
-4. Add card UIDs and their Music Assistant playlist/folder targets to
-   `jukebox_mappings.yaml` in the Home Assistant configuration directory. Scan
-   each card to obtain its UID.
-   Existing `rfid_mappings.yaml` files remain supported as a fallback until
-   renamed to `jukebox_mappings.yaml`.
+4. Scan a card to fill the **Tag UID**, **Media Name**, **Alias**, and **Media
+   Type** fields. Existing mappings are loaded into the fields; unmapped cards
+   leave the media fields ready for a new mapping. Enter the playlist name or
+   folder path and press **Save Tag Mapping**.
+   Saving normalizes and writes mappings to `jukebox_mappings.yaml` in the
+   Home Assistant configuration directory. Existing `rfid_mappings.yaml` files
+   remain supported as a fallback, and saving for the first time creates the
+   new default file.
 5. In the integration options, turn off **Pause playback when tag is removed**
    to keep playback running after a scan.
 

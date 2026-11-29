@@ -28,6 +28,7 @@ class MediaTypeSelect(SelectEntity):
         self._jukebox.media_type_entity = self
         self._attr_name = "Jukebox Tags Media Type"
         self._attr_unique_id = f"{DOMAIN}_media_type"
+        self._attr_translation_key = "media_type"
         self._attr_icon = "mdi:music-box-outline"
         self._attr_options = ["playlist", "folder"]
         self._attr_current_option = "folder"

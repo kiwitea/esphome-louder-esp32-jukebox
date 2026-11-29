@@ -63,7 +63,9 @@ class JukeboxTags:
         self.config = {**entry.data, **entry.options}
         self.mappings = {}
         self.last_tag = None
+        self.tag_uid = None
         self.current_tag = None
+        self.tag_uid_entity = None
         self.text_entity = None
         self.alias_entity = None
         self.media_type_entity = None
@@ -113,35 +115,40 @@ class JukeboxTags:
 
         # Tag is presented
         if new_tag and new_tag.lower() not in ["none", "unknown", ""]:
-            # Update the 'last_tag' sensor for the UI
-            if self.last_tag != new_tag:
-                self.last_tag = new_tag
-                if new_tag in self.mappings:
-                    mapping = self.mappings[new_tag]
-                    if isinstance(mapping, dict):
-                        alias = mapping.get("alias", new_tag)
-                        media_type = mapping.get("type", "playlist")
-                        media_name = mapping.get("name", "")
-                        if self.text_entity:
-                            self.text_entity.update_value(media_name)
-                        if self.alias_entity:
-                            self.alias_entity.update_value(alias)
-                        if self.media_type_entity:
-                            self.media_type_entity.update_option(media_type)
-                    else:  # Handle old, simple mapping format
-                        if self.text_entity:
-                            self.text_entity.update_value(mapping)
-                        if self.alias_entity:
-                            self.alias_entity.update_value(new_tag)
-                        if self.media_type_entity:
-                            self.media_type_entity.update_option("playlist")
-                else:  # Unmapped tag, clear the fields
+            # Update the editable mapping fields on every presented-tag state change.
+            self.last_tag = new_tag
+            self.tag_uid = new_tag
+            if self.tag_uid_entity:
+                self.tag_uid_entity.update_value(new_tag)
+
+            if new_tag in self.mappings:
+                mapping = self.mappings[new_tag]
+                if isinstance(mapping, dict):
+                    alias = mapping.get("alias") or new_tag
+                    media_type = mapping.get("type") or "playlist"
+                    if media_type not in ("playlist", "folder"):
+                        media_type = "playlist"
+                    media_name = mapping.get("name") or ""
                     if self.text_entity:
-                        self.text_entity.update_value("")
+                        self.text_entity.update_value(media_name)
                     if self.alias_entity:
-                        self.alias_entity.update_value("")
+                        self.alias_entity.update_value(alias)
                     if self.media_type_entity:
-                        self.media_type_entity.update_option("folder")
+                        self.media_type_entity.update_option(media_type)
+                else:  # Handle old, simple mapping format
+                    if self.text_entity:
+                        self.text_entity.update_value(mapping)
+                    if self.alias_entity:
+                        self.alias_entity.update_value(new_tag)
+                    if self.media_type_entity:
+                        self.media_type_entity.update_option("playlist")
+            else:  # Unmapped tag, clear the fields
+                if self.text_entity:
+                    self.text_entity.update_value("")
+                if self.alias_entity:
+                    self.alias_entity.update_value("")
+                if self.media_type_entity:
+                    self.media_type_entity.update_option("folder")
 
             if new_tag not in self.mappings:
                 _LOGGER.warning("Unmapped tag scanned: %s", new_tag)
@@ -313,30 +320,44 @@ class JukeboxTags:
             blocking=True,
         )
 
-    async def async_map_tag(self, tag_id: str, media_type: str, media_name: str, alias: str = None):
+    async def async_map_tag(
+        self, tag_id: str, media_type: str, media_name: str, alias: str = None
+    ) -> bool:
         """Map a tag to a media item and save it."""
-        from .helpers import save_mappings
+        from .helpers import normalize_mappings, save_mappings
 
+        tag_id = str(tag_id or "").strip()
+        media_name = str(media_name or "").strip()
         if not tag_id or not media_name:
             _LOGGER.error(
                 "Cannot map tag. Tag ID or Media Name is missing. Tag: '%s', Media: '%s'",
                 tag_id,
                 media_name,
             )
-            return
+            return False
+        if media_type not in ("playlist", "folder"):
+            _LOGGER.error("Cannot map tag '%s': invalid media type '%s'", tag_id, media_type)
+            return False
 
         _LOGGER.info("Mapping tag '%s' to %s '%s'", tag_id, media_type, media_name)
-        self.mappings[tag_id] = {
+        updated_mappings = dict(self.mappings)
+        updated_mappings[tag_id] = {
             "type": media_type,
             "name": media_name,
             "alias": alias or tag_id,
         }
 
         mapping_file = self.hass.config.path(DEFAULT_MAPPING_FILE_PATH)
-        await self.hass.async_add_executor_job(
-            save_mappings, self.hass, mapping_file, self.mappings
+        save_result = await self.hass.async_add_executor_job(
+            save_mappings, self.hass, mapping_file, updated_mappings
         )
+        if save_result is False:
+            return False
+        self.mappings = normalize_mappings(updated_mappings)
+        self.tag_uid = tag_id
+        self.last_tag = tag_id
         self.current_tag = None  # Clear current tag to force re-evaluation
+        return True
 
     async def async_map_tag_service(self, service_call):
         """Handle the map_tag service call."""
