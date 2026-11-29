@@ -26,11 +26,33 @@ def load_mappings(hass: HomeAssistant, file_path: str) -> Dict[str, Dict[str, st
         return {}
 
 
-def save_mappings(hass: HomeAssistant, file_path: str, mappings: Dict[str, Dict[str, str]]) -> None:
+def normalize_mappings(mappings: Dict) -> Dict[str, Dict[str, str]]:
+    """Convert legacy simple mappings to the normalized dict format."""
+    normalized = {}
+    for tag_id, mapping in mappings.items():
+        if isinstance(mapping, dict):
+            normalized[tag_id] = {
+                "type": mapping.get("type") or "playlist",
+                "name": mapping.get("name") or "",
+                "alias": mapping.get("alias") or tag_id,
+            }
+        else:
+            normalized[tag_id] = {
+                "type": "playlist",
+                "name": str(mapping),
+                "alias": tag_id,
+            }
+    return normalized
+
+
+def save_mappings(hass: HomeAssistant, file_path: str, mappings: Dict) -> bool:
     """Save tag mappings to a YAML file."""
     try:
+        normalized = normalize_mappings(mappings)
         with open(file_path, "w", encoding="utf-8") as f:
-            yaml.dump(mappings, f, default_flow_style=False)
-            _LOGGER.info("Saved %d mappings to %s", len(mappings), file_path)
+            yaml.safe_dump(normalized, f, default_flow_style=False, sort_keys=False)
+            _LOGGER.info("Saved %d mappings to %s", len(normalized), file_path)
+        return True
     except Exception as e:
         _LOGGER.error("Error saving mapping file %s: %s", file_path, e)
+        return False

@@ -29,16 +29,35 @@ class MapTagButton(ButtonEntity):
         self._jukebox = jukebox
         self._attr_name = "Map Scanned Tag to Media"
         self._attr_unique_id = f"{DOMAIN}_map_tag_button"
+        self._attr_translation_key = "map_tag_button"
         self._attr_icon = "mdi:tag-plus"
 
     async def async_press(self) -> None:
         """Handle the button press."""
         _LOGGER.debug("Map tag button pressed")
 
-        # Get values from UI entities
-        media_type = self.hass.states.get(f"select.{DOMAIN}_media_type").state
-        media_name = self.hass.states.get(f"text.{DOMAIN}_media_name_to_map").state
-        alias = self.hass.states.get(f"text.{DOMAIN}_alias").state
-        tag_id = self._jukebox.last_tag
+        media_type = (
+            self._jukebox.media_type_entity.current_option
+            if self._jukebox.media_type_entity
+            else "folder"
+        )
+        media_name = (
+            self._jukebox.text_entity.native_value
+            if self._jukebox.text_entity
+            else ""
+        )
+        alias = (
+            self._jukebox.alias_entity.native_value
+            if self._jukebox.alias_entity
+            else ""
+        )
+        tag_id = (
+            self._jukebox.tag_uid_entity.native_value
+            if self._jukebox.tag_uid_entity
+            else self._jukebox.tag_uid
+        )
+        tag_id = str(tag_id or "").strip()
+        media_name = str(media_name or "").strip()
+        alias = str(alias or "").strip()
 
         await self._jukebox.async_map_tag(tag_id, media_type, media_name, alias)

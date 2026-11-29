@@ -40,7 +40,7 @@
     "services": {
         "map_tag": {
             "name": "Map Tag to Media",
-            "description": "Creates a new mapping between an NFC tag ID and a media item (playlist or folder).",
+            "description": "Creates or updates a mapping between an NFC tag ID and a media item (playlist or folder).",
             "fields": {
                 "tag_id": {
                     "name": "Tag ID",
@@ -57,6 +57,29 @@
                 "alias": {
                     "name": "Alias",
                     "description": "A friendly name for this tag (shown in UI)."
+                }
+            }
+        },
+        "entity": {
+            "text": {
+                "tag_uid": {
+                    "name": "Tag UID"
+                },
+                "media_name_to_map": {
+                    "name": "Media Name"
+                },
+                "alias": {
+                    "name": "Alias"
+                }
+            },
+            "select": {
+                "media_type": {
+                    "name": "Media Type"
+                }
+            },
+            "button": {
+                "map_tag_button": {
+                    "name": "Save Tag Mapping"
                 }
             }
         }
